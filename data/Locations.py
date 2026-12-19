@@ -5,6 +5,37 @@ from ..Logic import *
 if TYPE_CHECKING:
     from .RamAddresses import Addresses
 
+class SkillPointOffsets:
+    THATS_IMPOSSIBLE = 0x00
+    WRENCH_NINJA = 0x01
+    SPEED_DEMON = 0x02
+    HOW_FAST_WAS_THAT = 0x03
+    NO_SHOCKING_DEVELOPMENTS = 0x04
+    HEAL_YOUR_CHI = 0x05
+    BE_A_MOON_CHILD = 0x06
+    MIDTOWN_INSANITY = 0x07
+    DUKES_UP = 0x08
+    NOTHING_TO_SEE_HERE = 0x09
+    YOURE_MY_HERO = 0x0A
+    MOVING_VIOLATION = 0x0B
+    OLD_SKOOL = 0x0C
+    PREHISTORIC_RAMPAGE = 0x0D
+    VANDALIZE = 0x0E
+    SMASH_AND_GRAB = 0x0F
+    YOU_CAN_BREAK_A_SNOW_DAN = 0x10
+    PLANET_BUSTER = 0x11
+    WRENCH_NINJA_2 = 0x12
+    TWO_B_OR_NOT_TWO_BE = 0x13
+    BYE_BYE_BIRDIES = 0x14
+    DESTROY_ALL_BREAKABLES = 0x15
+    TRY_TO_SLEEP = 0x16
+    NANO_TO_THE_MAX = 0x17
+    ROBO_RAMPAGE = 0x18
+    CLANK_NEEDS_A_NEW_PAIR_OF_SHOES = 0x19
+    WEAPON_ENVY = 0x1A
+    SAFETY_DEPOSIT = 0x1B
+    OPERATE_HEAVY_MACHINARY = 0x1C
+    NICE_RIDE = 0x1D
 
 class LocationData(NamedTuple):
     location_id: Optional[int]
@@ -490,6 +521,178 @@ BARLOW_GADGETRON_6 = LocationData(
     checked_flag_address=lambda ram: ram.secondary_inventory + Items.WALLOPER.offset,
     is_vendor=True
 )
+
+""" Skill Points """
+JOBA_SKILLPOINT_THATS_IMPOSSIBLE = LocationData(
+    320, "Joba: Skill Point - That's Impossible",
+    joba_skillpoint_thats_impossible_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.THATS_IMPOSSIBLE,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+MAKTAR_SKILLPOINT_WRENCH_NINJA = LocationData(
+    321, "Maktar: Skill Point - Wrench Ninja: Blade to Blade",
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.WRENCH_NINJA,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+BARLOW_SKILLPOINT_SPEED_DEMON = LocationData(
+    322, "Barlow: Skill Point - Speed Demon",
+    barlow_skillpoint_speed_demon_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.SPEED_DEMON,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+JOBA_SKILLPOINT_HOW_FAST_WAS_THAT = LocationData(
+    323, "Joba: Skill Point - How Fast Was That",
+    joba_skillpoint_how_fast_was_that_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.HOW_FAST_WAS_THAT,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+BOLDAN_SKILLPOINT_NO_SHOCKING_DEVELOPMENTS = LocationData(
+    324, "Boldan: Skill Point - No Shocking Developments",
+    boldan_skillpoint_no_shocking_developments_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.NO_SHOCKING_DEVELOPMENTS,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+TABORA_SKILLPOINT_HEAL_YOUR_CHI = LocationData(
+    325, "Tabora: Skill Point - Heal Your Chi",
+    tabora_skillpoint_heal_your_chi_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.HEAL_YOUR_CHI,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+GRELBIN_SKILLPOINT_BE_A_MOON_CHILD = LocationData(
+    326, "Grelbin: Skill Point - Be A Moon Child",
+    grelbin_skillpoint_be_a_moon_child_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.BE_A_MOON_CHILD,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+DAMOSEL_SKILLPOINT_MIDTOWN_INSANITY = LocationData(
+    327, "Damosel: Skill Point - Midtown Insanity",
+    damosel_skillpoint_midtown_insanity_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.MIDTOWN_INSANITY,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+DOBBO_SKILLPOINT_DUKES_UP = LocationData(
+    328, "Dobbo: Skill Point - Dukes up",
+    dobbo_skillpoint_dukes_up_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.DUKES_UP,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+TODANO_SKILLPOINT_NOTHING_TO_SEE_HERE = LocationData(
+    329, "Todano: Skill Point - Nothing to see here",
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.NOTHING_TO_SEE_HERE,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+TODANO_SKILLPOINT_YOURE_MY_HERO = LocationData(
+    330, "Todano: Skill Point - You're my hero",
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.YOURE_MY_HERO,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+SNIVELAK_SKILLPOINT_MOVING_VIOLATION = LocationData(
+    331, "Snivelak: Skill Point - Moving Violation",
+    snivelak_skillpoint_moving_violation_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.MOVING_VIOLATION,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+DOBBO_SKILLPOINT_OLD_SKOOL = LocationData(
+    332, "Dobbo: Skill Point - Old Skool",
+    dobbo_skillpoint_old_skool_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.OLD_SKOOL,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+OOZLA_SKILLPOINT_PREHISTORIC_RAMPAGE = LocationData(
+    333, "Oozla: Skill Point - Prehistoric Rampage",
+    oozla_skillpoint_prehistoric_rampage_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.PREHISTORIC_RAMPAGE,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+MAKTAR_SKILLPOINT_VANDALIZE = LocationData(
+    334, "Maktar: Skill Point - Vandalize",
+    maktar_skillpoint_vandalize_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.VANDALIZE,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+OOZLA_SKILLPOINT_SMASH_AND_GRAB = LocationData(
+    335, "Oozla: Skill Point - Smash and Grab",
+    oozla_skillpoint_smash_and_grab_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.SMASH_AND_GRAB,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+SIBERIUS_SKILLPOINT_YOU_CAN_BREAK_A_SNOW_DAN = LocationData(
+    336, "Siberius: Skill Point - You can break a Snow Dan",
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.YOU_CAN_BREAK_A_SNOW_DAN,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+NOTAK_SKILLPOINT_PLANET_BUSTER = LocationData(
+    337, "Notak: Skill Point - Planet Buster",
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.PLANET_BUSTER,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+JOBA_SKILLPOINT_WRENCH_NINJA_2_MASSACRE = LocationData(
+    338, "Joba: Skill Point - Wrench Ninja 2: Massacre",
+    joba_skillpoint_wrench_ninja_2_massacre_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.WRENCH_NINJA_2,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+MAKTAR_SKILLPOINT_2B_OR_NOT_2B_HIT = LocationData(
+    339, "Maktar: Skill Point - 2b or not 2b hit",
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.TWO_B_OR_NOT_TWO_BE,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+JOBA_SKILLPOINT_BYE_BYE_BIRDIES = LocationData(
+    340, "Joba: Skill Point - Bye Bye Birdies",
+    joba_skillpoint_bye_bye_birdies_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.BYE_BYE_BIRDIES,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+ENDAKO_SKILLPOINT_DESTROY_ALL_BREAKABLES = LocationData(
+    341, "Endako: Skill Point - Destroy All Breakables",
+    endako_skillpoint_destroy_all_breakables_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.DESTROY_ALL_BREAKABLES,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+TODANO_SKILLPOINT_TRY_TO_SLEEP = LocationData(
+    342, "Todano: Skill Point - Try To Sleep",
+    todano_skillpoint_try_to_sleep_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.TRY_TO_SLEEP,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+#SKILLPOINT_NANO_TO_THE_MAX = LocationData(
+#    343, "Skill Point: Nano To The Max!",
+#    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.NANO_TO_THE_MAX,
+#    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+#)
+DOBBO_SKILLPOINT_ROBO_RAMPAGE = LocationData(
+    344, "Dobbo: Skill Point - Robo Rampage",
+    dobbo_skillpoint_robo_rampage_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.ROBO_RAMPAGE,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+MAKTAR_SKILLPOINT_CLANK_NEEDS_A_NEW_PAIR_OF_SHOES = LocationData(
+    345, "Maktar: Skill Point - Clank Needs A new pair of shoes",
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.CLANK_NEEDS_A_NEW_PAIR_OF_SHOES,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+#SKILLPOINT_WEAPON_ENVY = LocationData(
+#    346, "Skill Point: Weapon Envy",
+#    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.WEAPON_ENVY,
+#    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+#)
+DAMOSEL_SKILLPOINT_SAFETY_DEPOSIT = LocationData(
+    347, "Damosel: Skill Point - Safety Deposit",
+    damosel_skillpoint_safety_deposit_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.SAFETY_DEPOSIT,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+ENDAKO_SKILLPOINT_OPERATE_HEAVY_MACHINARY = LocationData(
+    348, "Endako: Skill Point - Operate Heavy Machinary",
+    endako_skillpoint_operate_heavy_machinary_rule,
+    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.OPERATE_HEAVY_MACHINARY,
+    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+)
+#SKILLPOINT_NICE_RIDE = LocationData(
+#    349, "Skill Point: Nice Ride",
+#    checked_flag_address=lambda ram: ram.skillpoint_table + SkillPointOffsets.NICE_RIDE,
+#    enable_if=lambda options_dict: options_dict["skill_point_locations"],
+#)
 
 # Keep in correct order
 MEGACORP_VENDOR_LOCATIONS: Sequence[LocationData] = [

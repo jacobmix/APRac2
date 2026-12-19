@@ -110,6 +110,10 @@ class ExtraHoverbikeRaceLocations(Toggle):
     reward. If enabled, this option makes all hoverbike races reward an item on first completion."""
     display_name = "Extra Hoverbike Race Locations"
 
+class SkillPointLocations(Toggle):
+    """Adds Skill Points as locations"""
+    display_name = "Skill Point Locations"
+    default = False
 
 class ExtendWeaponProgression(Toggle):
     """If enabled, make all weapon tiers obtainable through weapon experience. This means LV2 (orange) weapons can
@@ -202,6 +206,7 @@ class Rac2Options(PerGameCommonOptions):
     extra_spaceship_challenge_locations: ExtraSpaceshipChallengeLocations
     extra_arena_challenge_locations: ExtraArenaChallengeLocations
     extra_hoverbike_race_locations: ExtraHoverbikeRaceLocations
+    skill_point_locations: SkillPointLocations
     extend_weapon_progression: ExtendWeaponProgression
     glitch_logic_difficulty: GlitchLogicDifficulty
     victory_conditions: VictoryConditions
@@ -222,7 +227,8 @@ rac2_option_groups = [
     OptionGroup("RAC2 Location Options", [
         ExtraSpaceshipChallengeLocations,
         ExtraArenaChallengeLocations,
-        ExtraHoverbikeRaceLocations
+        ExtraHoverbikeRaceLocations,
+        SkillPointLocations
     ]),
     OptionGroup("RAC2 Vendor Options", [
         RandomizeMegacorpVendor,

@@ -42,6 +42,7 @@ class Addresses:
                 (0x139815, 0x60),  # Flight cutscene on Tabora unlocked
                 (0x139815, 0x80),  # Flight cutscene on Boldan unlocked
             ]
+            self.skillpoint_table: int = 0x1a7a60
             self.current_weapon_xp_table: int = 0x139868
             self.selectable_planets: int = 0x139948
 

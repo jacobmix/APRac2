@@ -37,14 +37,25 @@ can_gravity_bomb = Has(Items.GRAVITY_BOMB.name)
 can_spiderbot = (Has(Items.JOBA_COORDS.name) & can_spiderbot_filter) | Has(Items.SPIDERBOT_GLOVE.name)
 can_clip = HasAny(Items.DECOY_GLOVE.name, Items.MEGA_DECOY_GLOVE.name, Items.MINITURRET_GLOVE.name,
                   Items.MEGATURRET_GLOVE.name, Items.MEGA_MEGATURRET_GLOVE.name, Items.ULTRA_MEGATURRET_GLOVE.name)
+can_long_range_attack = HasAny(Items.LANCER.name, Items.PULSE_RIFLE.name)
+can_box_break = Has(Items.BOX_BREAKER.name)
+can_sheepinate = Has(Items.SHEEPINATOR.name)
+can_rac_1_weapons = HasAny(Items.BOMB_GLOVE.name, Items.TESLA_CLAW.name, Items.VISIBOMB_GUN.name, Items.WALLOPER.name)
 has_qwark_statuette = Has(Items.QWARK_STATUETTE.name)
 has_hypnomatic_parts = Has(Items.HYPNOMATIC_PART.name, 3)
 
+# Global locations
+# these skill points are global locations they are commented out simply as i cant figure out what their logic should be
+# skillpoint_nano_to_the_max_rule = True_() - i think this should be planet based amt of planets 
+# skillpoint_weapon_envy_rule = True_() - this is just owning every weapon at max level and all upgrades
+# skillpoint_nice_ride_rule = True_() - just owning a ship level makes this possible
 # Oozla
 oozla_end_store_cutscene_rule = can_dynamo | glitch_logic_ge_hard
 oozla_tractor_puzzle_pb_rule = can_tractor | glitch_logic_ge_medium
 oozla_swamp_ruins_pb_rule = can_dynamo | glitch_logic_ge_hard
 oozla_swamp_monster_ii_rule = (can_dynamo & can_gravity) | (can_gravity & glitch_logic_ge_medium)
+oozla_skillpoint_prehistoric_rampage_rule = can_long_range_attack
+oozla_skillpoint_smash_and_grab_rule = (can_dynamo | glitch_logic_ge_hard) & can_box_break
 
 # Maktar
 maktar_photo_booth_rule = can_electrolyze | (glitch_logic_ge_hard & (can_charge | can_pack_switch))
@@ -52,16 +63,20 @@ maktar_deactivate_jamming_array_rule = can_tractor | (can_charge & glitch_logic_
 maktar_jamming_array_pb_rule = can_tractor | (can_charge & glitch_logic_ge_hard)
 maktar_arena_lancer_challenge_rule = can_lancer
 maktar_arena_nuke_challenge_rule = can_gravity_bomb
+maktar_skillpoint_vandalize_rule = (can_tractor | (can_charge & glitch_logic_ge_hard)) & can_box_break
 
 # Endako
 endako_rescue_clank_rule = can_electrolyze
 endako_crane_pb_rule = can_electrolyze
 endako_crane_nt_rule = (can_electrolyze & can_infiltrate) | (can_clip & glitch_logic_ge_hard)
+endako_skillpoint_destroy_all_breakables_rule = ((can_electrolyze & can_infiltrate) | (can_clip & glitch_logic_ge_hard)) & can_box_break
+endako_skillpoint_operate_heavy_machinary_rule = can_electrolyze
 
 # Barlow
 barlow_inventor_rule = can_swingshot
 barlow_hoverbike_race_rule = (can_improved_jump & can_electrolyze) | (can_electrolyze & glitch_logic_ge_hard)
 barlow_hound_cave_pb_rule = can_swingshot
+barlow_skillpoint_speed_demon_rule = (can_improved_jump & can_electrolyze) | (can_electrolyze & glitch_logic_ge_hard)
 
 # Notak
 notak_top_pier_telescreen_rule = (can_improved_jump & can_thermanate) | (can_thermanate & glitch_logic_ge_medium)
@@ -99,6 +114,9 @@ tabora_canyon_glide_pb_rule = (
               | (can_swingshot & can_heli & can_glide))))
 tabora_northeast_desert_pb_rule = tabora_meet_angela_rule
 tabora_canyon_glide_pillar_nt_rule = tabora_canyon_glide_pb_rule | (tabora_meet_angela_rule & glitch_logic_ge_medium)
+tabora_skillpoint_heal_your_chi_rule = (
+        (can_heli & can_swingshot) | (can_swingshot & glitch_logic_ge_expert)
+        | (can_charge & glitch_logic_ge_medium))
 
 # Dobbo
 dobbo_defeat_thug_leader_rule = (
@@ -111,6 +129,14 @@ dobbo_spiderbot_room_pb_rule = (
                                                                  | (can_swingshot & can_charge) | can_pack_switch)))
 dobbo_facility_glide_pb_rule = can_swingshot & can_glide & can_dynamo
 dobbo_facility_glide_nt_rule = can_swingshot & can_glide & can_dynamo
+dobbo_skillpoint_old_skool_rule = can_swingshot & can_improved_jump & can_glide & can_dynamo & can_electrolyze & can_rac_1_weapons
+dobbo_skillpoint_dukes_up_rule = (
+        (can_swingshot & can_improved_jump & can_dynamo)
+        | (glitch_logic_ge_hard & can_swingshot & (can_charge | can_pack_switch)))
+dobbo_skillpoint_robo_rampage_rule = (
+        (can_swingshot & can_improved_jump & can_dynamo)
+        | (glitch_logic_ge_hard & can_swingshot & (can_charge | can_pack_switch)))
+
 
 # Joba
 joba_hoverbike_race_rule = can_swingshot | (can_charge & glitch_logic_ge_hard)
@@ -124,6 +150,18 @@ joba_levitator_tower_pb_rule = (
         | (can_dynamo & can_levitate & glitch_logic_ge_medium))
 joba_timed_dynamo_nt_rule = can_dynamo
 joba_arena_timed_lancer_60_rule = joba_arena_battle_rule & can_lancer
+joba_skillpoint_how_fast_was_that_rule = (
+        (can_dynamo & can_improved_jump & can_levitate)
+        | (can_dynamo & can_levitate & glitch_logic_ge_medium))
+joba_skillpoint_thats_impossible_rule = (
+        (can_dynamo & can_improved_jump & can_levitate)
+        | (can_dynamo & can_levitate & glitch_logic_ge_medium))
+joba_skillpoint_bye_bye_birdies_rule = (
+        (can_dynamo & can_improved_jump & can_levitate)
+        | (can_dynamo & can_levitate & glitch_logic_ge_medium))
+joba_skillpoint_wrench_ninja_2_massacre_rule = (
+        (can_dynamo & can_improved_jump & can_levitate)
+        | (can_dynamo & can_levitate & glitch_logic_ge_medium))
 
 # Todano
 todano_search_rocket_silo_rule = (
@@ -138,6 +176,7 @@ todano_spiderbot_conveyor_pb_rule = (
         | (can_electrolyze & can_clip & glitch_logic_ge_expert)
         | (can_electrolyze & can_tractor & can_spiderbot & glitch_logic_ge_hard))
 todano_rocket_silo_nt_rule = can_electrolyze & can_infiltrate
+todano_skillpoint_try_to_sleep_rule = can_sheepinate
 
 # Boldan
 boldan_find_fizzwidget_rule = (
@@ -150,6 +189,7 @@ boldan_floating_platform_rule = (
         | (can_gravity & glitch_logic_ge_hard)
         | (can_heli & can_gravity & glitch_logic_ge_medium))
 boldan_fountain_nt_rule = can_levitate | glitch_logic_ge_hard | (can_heli & glitch_logic_ge_medium)
+boldan_skillpoint_no_shocking_developments_rule = (can_levitate | glitch_logic_ge_hard | (can_heli & glitch_logic_ge_medium)) & can_grind
 
 # Aranos
 aranos_control_room_rule = can_gravity & can_infiltrate & can_levitate
@@ -163,6 +203,7 @@ snivelak_dynamo_pb_rule = (
         (can_swingshot & can_grind & can_gravity & can_dynamo & can_heli)
         | (can_swingshot & can_grind & can_gravity & can_dynamo & can_charge & glitch_logic_ge_medium))
 snivelak_swingshot_tower_nt_rule = can_swingshot & can_heli
+snivelak_skillpoint_moving_violation_rule = can_long_range_attack
 
 # Smolg
 smolg_balloon_transmission_rule = (
@@ -189,6 +230,8 @@ damosel_pyramid_pb_rule = (
         (can_swingshot & can_improved_jump & can_hypnotize)
         | (can_hypnotize & glitch_logic_ge_hard & (can_charge | can_swingshot))
         | (can_swingshot & can_hypnotize & glitch_logic_ge_medium))
+damosel_skillpoint_safety_deposit_rule =  (can_swingshot & can_improved_jump & can_thermanate) | (glitch_logic_ge_hard & (can_charge | (can_swingshot & can_thermanate)))
+damosel_skillpoint_midtown_insanity_rule = can_grind
 
 # Grelbin
 grelbin_find_angela_rule = can_hypnotize | (can_heli & glitch_logic_ge_medium)
@@ -196,6 +239,7 @@ grelbin_mystic_more_moonstones_rule = (can_glide & can_infiltrate) | (can_heli &
 grelbin_ice_plains_pb_rule = grelbin_mystic_more_moonstones_rule
 grelbin_underwater_tunnel_pb_rule = can_hypnotize | (can_heli & glitch_logic_ge_medium)
 grelbin_yeti_cave_pb_rule = can_glide & can_infiltrate & can_hypnotize
+grelbin_skillpoint_be_a_moon_child_rule = grelbin_mystic_more_moonstones_rule
 
 # Yeedil
 yeedil_bridge_grindrail_pb_rule = can_grind
