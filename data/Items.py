@@ -495,7 +495,17 @@ QUICK_SELECTABLE: Sequence[ItemData] = [
     TRACTOR_BEAM,
     HYPNOMATIC,
 ]
-
+# Items that are required for skill points
+SKILLPOINT_ITEMS: Sequence[ItemData] = [
+    LANCER,
+    PULSE_RIFLE,
+    BOX_BREAKER,
+    SHEEPINATOR,
+    BOMB_GLOVE,
+    TESLA_CLAW,
+    VISIBOMB_GUN,
+    WALLOPER,
+]
 
 def from_id(item_id: int) -> ItemData:
     matching = [item for item in ALL if item.item_id == item_id]

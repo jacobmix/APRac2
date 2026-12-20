@@ -2,6 +2,37 @@ from .Planets import *
 
 
 class Addresses:
+    class SkillPointOffsets:
+        THATS_IMPOSSIBLE = 0x00
+        WRENCH_NINJA = 0x01
+        SPEED_DEMON = 0x02
+        HOW_FAST_WAS_THAT = 0x03
+        NO_SHOCKING_DEVELOPMENTS = 0x04
+        HEAL_YOUR_CHI = 0x05
+        BE_A_MOON_CHILD = 0x06
+        MIDTOWN_INSANITY = 0x07
+        DUKES_UP = 0x08
+        NOTHING_TO_SEE_HERE = 0x09
+        YOURE_MY_HERO = 0x0A
+        MOVING_VIOLATION = 0x0B
+        OLD_SKOOL = 0x0C
+        PREHISTORIC_RAMPAGE = 0x0D
+        VANDALIZE = 0x0E
+        SMASH_AND_GRAB = 0x0F
+        YOU_CAN_BREAK_A_SNOW_DAN = 0x10
+        PLANET_BUSTER = 0x11
+        WRENCH_NINJA_2 = 0x12
+        TWO_B_OR_NOT_TWO_BE = 0x13
+        BYE_BYE_BIRDIES = 0x14
+        DESTROY_ALL_BREAKABLES = 0x15
+        TRY_TO_SLEEP = 0x16
+        NANO_TO_THE_MAX = 0x17
+        ROBO_RAMPAGE = 0x18
+        CLANK_NEEDS_A_NEW_PAIR_OF_SHOES = 0x19
+        WEAPON_ENVY = 0x1A
+        SAFETY_DEPOSIT = 0x1B
+        OPERATE_HEAVY_MACHINARY = 0x1C
+        NICE_RIDE = 0x1D
     def __init__(self, game_version: str):
         if game_version == "SCUS-97268":
             # Global addresses
@@ -42,6 +73,7 @@ class Addresses:
                 (0x139815, 0x60),  # Flight cutscene on Tabora unlocked
                 (0x139815, 0x80),  # Flight cutscene on Boldan unlocked
             ]
+            self.skillpoint_table: int = 0x1a7a60
             self.current_weapon_xp_table: int = 0x139868
             self.selectable_planets: int = 0x139948
 

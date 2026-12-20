@@ -1,7 +1,7 @@
 import typing
 
 from BaseClasses import Region, Location
-from rule_builder.rules import Has
+from rule_builder.rules import Has, True_
 from .data import Planets
 from .data import Items
 
@@ -22,7 +22,7 @@ def create_regions(world: 'Rac2World'):
         if planet_data.locations:
             region = Region(planet_data.name, world.player, world.multiworld)
             world.multiworld.regions.append(region)
-            menu.connect(region, f'{menu.name} -> {region.name}', Has(Items.coord_for_planet(planet_data.number).name))
+            menu.connect(region, f'{menu.name} -> {region.name}', True_() if planet_data is Planets.SHIP_SHACK else Has(Items.coord_for_planet(planet_data.number).name))
             options_dict = world.get_options_as_dict()
             for location_data in planet_data.locations:
                 # Don't create the location if there is an "enable_if" clause and it returned False

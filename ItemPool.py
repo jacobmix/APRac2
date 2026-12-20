@@ -4,7 +4,7 @@ from BaseClasses import ItemClassification, Item
 
 from .data import Items, Locations
 from .data.Items import CoordData, EquipmentData, ProgressiveUpgradeData, ItemData
-from .Rac2Options import Rac2Options, StartableCoords, StartingWeapons, VictoryConditions
+from .Rac2Options import Rac2Options, SkillPointLocations, StartableCoords, StartingWeapons, VictoryConditions
 from .Logic import GLITCH_LOGIC_MEDIUM, GLITCH_LOGIC_EXPERT
 
 if TYPE_CHECKING:
@@ -18,6 +18,14 @@ def get_classification(item: ItemData, options: Rac2Options = None) -> ItemClass
             return ItemClassification.progression
         if (options.extra_arena_challenge_locations
                 and item in [Items.LANCER, Items.GRAVITY_BOMB]):
+            return ItemClassification.progression
+        if options.skill_point_locations >= SkillPointLocations.option_extended and item == Items.NANOTECH_BOOST:
+            return ItemClassification.progression_deprioritized_skip_balancing
+        if (options.skill_point_locations >= SkillPointLocations.option_extended 
+            and options.extend_weapon_progression
+            and item in Items.LV1_WEAPONS):
+            return ItemClassification.progression
+        if options.skill_point_locations >= SkillPointLocations.option_default and item in Items.SKILLPOINT_ITEMS:
             return ItemClassification.progression
         if VictoryConditions.get_all_platinum_bolts in options.victory_conditions and item == Items.PLATINUM_BOLT:
             return ItemClassification.progression_deprioritized_skip_balancing
